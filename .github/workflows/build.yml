@@ -175,28 +175,28 @@ jobs:
             -P tools/verify_source_tree.cmake
       - name: Upload Windows client
         if: matrix.configure_preset == 'windows-msvc'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: laiue-windows-client-x64
           path: ${{ runner.temp }}/laiue-windows-client-x64.zip
           if-no-files-found: error
       - name: Upload Windows server
         if: matrix.configure_preset == 'windows-msvc'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: laiue-windows-server-x64
           path: ${{ runner.temp }}/laiue-windows-server-x64.zip
           if-no-files-found: error
       - name: Upload Windows mod stage
         if: matrix.configure_preset == 'windows-msvc'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: mod-stage-windows
           path: build/windows-msvc/bundles/mod-sdk/Release/mods
           if-no-files-found: error
       - name: Upload Windows ModSDK verifier
         if: matrix.configure_preset == 'windows-msvc'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: mod-verifier-windows
           path: |
@@ -288,7 +288,7 @@ jobs:
             -P tools/verify_source_tree.cmake
       - name: Upload glibc server
         if: matrix.configure_preset == 'linux-clang'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: laiue-linux-x86_64-gnu
           path: |
@@ -297,14 +297,14 @@ jobs:
           if-no-files-found: error
       - name: Upload glibc mod stage
         if: matrix.configure_preset == 'linux-clang'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: mod-stage-gnu
           path: build/linux-clang/bundles/mod-sdk/Release/mods
           if-no-files-found: error
       - name: Upload glibc ModSDK verifier
         if: matrix.configure_preset == 'linux-clang'
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: mod-verifier-gnu
           path: |
@@ -381,7 +381,7 @@ jobs:
         run: |
           cmake -DSOURCE_ROOT="$GITHUB_WORKSPACE" \
             -P tools/verify_source_tree.cmake
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: laiue-linux-x86_64-musl
           path: |
@@ -389,13 +389,13 @@ jobs:
             build/linux-musl/packages/Release/laiue-linux-x86_64-musl.tar.gz.sha256
           if-no-files-found: error
       - name: Upload musl mod stage
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: mod-stage-musl
           path: build/linux-musl/bundles/mod-sdk/Release/mods
           if-no-files-found: error
       - name: Upload musl ModSDK verifier
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: mod-verifier-musl
           path: |
@@ -500,7 +500,7 @@ jobs:
           test "$(find build/mod-sdk/mods -mindepth 1 -maxdepth 1 \
             -type d -name '*.lmp' | wc -l)" -gt 0
           tar -C build/mod-sdk -czf /tmp/laiue-mod-sdk-x86_64.tar.gz .
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: laiue-mod-sdk-x86_64
           path: /tmp/laiue-mod-sdk-x86_64.tar.gz
@@ -539,7 +539,7 @@ jobs:
               (Get-Item $env:LAIUE_MOD_HASH_OUTPUT).Length -eq 0) {
             throw 'Windows ModSDK package hash is empty'
           }
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: mod-hash-windows
           path: ${{ runner.temp }}/mod-hashes/windows.txt
@@ -575,7 +575,7 @@ jobs:
           /tmp/mod-sdk/laiue_mod_binary_load_test
           /tmp/mod-sdk/laiue_mod_package_hash_test
           test -s "$LAIUE_MOD_HASH_OUTPUT"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: mod-hash-gnu
           path: /tmp/mod-hashes/gnu.txt
@@ -609,7 +609,7 @@ jobs:
           /tmp/mod-sdk/laiue_mod_binary_load_test
           /tmp/mod-sdk/laiue_mod_package_hash_test
           test -s "$LAIUE_MOD_HASH_OUTPUT"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: mod-hash-musl
           path: /tmp/mod-hashes/musl.txt
